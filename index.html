@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skyscraper Challenge</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div id="view"></div>
+
+  <header class="card" id="hud">
+    <h1>Skyscraper Challenge</h1>
+    <div class="chips">
+      <span class="chip">🏆 Record <b id="record"></b></span>
+      <span class="chip">🪙 <b id="tokens"></b> tokens</span>
+      <span class="chip">📏 Now <b id="height"></b></span>
+    </div>
+  </header>
+
+  <p id="banner" role="status"></p>
+
+  <button id="panel-toggle" class="card round" aria-expanded="true" aria-controls="panel">☰ Tower</button>
+  <aside id="panel" class="card">
+    <h2>Your tower</h2>
+    <dl id="stats"></dl>
+    <p id="similarity"></p>
+    <button id="test" class="go">🌪️ Test against the weather</button>
+    <div id="after" hidden>
+      <button id="shop-btn" class="primary">🛒 Go to Shop — buy materials to build higher</button>
+      <button id="edit-btn">✏️ Edit building — use what's left to add height or support</button>
+    </div>
+    <div id="results" aria-live="polite"></div>
+    <div class="row">
+      <button id="clear">↩️ Take tower down (get all materials back)</button>
+    </div>
+    <h2>History</h2>
+    <ol id="history"></ol>
+    <button id="reset" class="small danger">Reset whole game</button>
+  </aside>
+
+  <div id="dock">
+    <p id="info" class="card"></p>
+    <div id="hotbar" class="card" role="toolbar" aria-label="Materials"></div>
+  </div>
+
+  <details id="help" class="card">
+    <summary>🎮 Controls</summary>
+    <ul>
+      <li><b>Click</b> the site or a block face to build</li>
+      <li><b>Right-click</b> or <b>Shift-click</b> to remove</li>
+      <li><b>Drag</b> to look around · <b>Right-drag</b> to slide · <b>Scroll</b> to zoom</li>
+      <li><b>1–9</b> pick a material</li>
+      <li>Keyboard: <b>arrows</b> move, <b>Enter</b> builds, <b>Delete</b> removes</li>
+      <li>White outline = your record tower · Red glow = about to break</li>
+    </ul>
+    <button id="recenter" class="small">🎯 Re-centre camera</button>
+  </details>
+
+  <dialog id="shop" aria-labelledby="shop-title">
+    <h2 id="shop-title">🛒 Shop — <span id="shop-tokens"></span> tokens</h2>
+    <div id="wares"></div>
+    <form method="dialog"><button class="primary">Back to building</button></form>
+  </dialog>
+  <dialog id="quiz" aria-labelledby="quiz-q">
+    <h2>🧠 Bonus question: +5 tokens</h2>
+    <p id="quiz-q"></p>
+    <div id="quiz-options"></div>
+    <p id="quiz-why" role="status"></p>
+    <button id="quiz-next" class="primary" hidden>Continue to shop</button>
+  </dialog>
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
